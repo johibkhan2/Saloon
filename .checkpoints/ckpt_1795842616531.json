@@ -1,0 +1,23 @@
+{
+  "checkpoint_id": "ckpt_1795842616531",
+  "project_name": "Saloon",
+  "instruction": "delete tasks",
+  "timestamp": 1795842616.5316048,
+  "formatted_time": "2026-11-28 10:40:16",
+  "entities": [
+    "Appointment",
+    "Client",
+    "Service",
+    "Stylist",
+    "Task"
+  ],
+  "schema_tables": [
+    "services",
+    "stylists",
+    "tasks",
+    "appointments",
+    "clients",
+    "customers",
+    "delete_customers"
+  ]
+}
