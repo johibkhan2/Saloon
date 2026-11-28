@@ -1,0 +1,26 @@
+{
+  "checkpoint_id": "ckpt_1795859036055",
+  "project_name": "Saloon",
+  "instruction": "create one to many from users to appoinments",
+  "timestamp": 1795859036.0568535,
+  "formatted_time": "2026-11-28 15:13:56",
+  "entities": [
+    "Appointment",
+    "Client",
+    "Customer",
+    "Project",
+    "Service",
+    "Stylist"
+  ],
+  "schema_tables": [
+    "projects",
+    "services",
+    "stylists",
+    "tasks",
+    "appointments",
+    "clients",
+    "customers",
+    "delete_customers",
+    "users"
+  ]
+}
