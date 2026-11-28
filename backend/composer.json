@@ -1,5 +1,5 @@
 {
-  "name": "veloce/newapp-backend",
+  "name": "veloce/saloon-backend",
   "type": "project",
   "description": "Production Laravel 11 REST API generated autonomously by VeloceAI",
   "keywords": ["laravel", "framework", "rest-api", "sanctum"],

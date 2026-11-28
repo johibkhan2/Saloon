@@ -1,4 +1,4 @@
-# NewApp — Full-Stack Application
+# Saloon — Full-Stack Application
 Generated autonomously by **VeloceAI**
 
 ## Project Architecture

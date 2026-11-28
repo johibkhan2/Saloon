@@ -5,151 +5,125 @@ import {
   Search, ShieldCheck, LogOut
 } from 'lucide-react';
 
-const ENTITIES = [{"name": "Project", "table": "projects", "columns": [["name", "string", "NextGen Mobile Application"], ["client", "string", "Apex Global"], ["budget", "decimal", "45000.00"], ["status", "string", "Active"]]}, {"name": "Task", "table": "tasks", "columns": [["project_id", "foreignId", "1"], ["title", "string", "Build REST API Sanctum Authentication"], ["priority", "string", "High"], ["assigned_to", "string", "Alex Chen"], ["status", "string", "In Progress"]]}];
+const ENTITIES = [{"name": "Service", "table": "services", "columns": [["name", "string", "Haircut & Styling"], ["category", "string", "Hair Services"], ["price", "decimal", "65.00"], ["duration_minutes", "integer", "45"], ["status", "string", "Active"]]}, {"name": "Stylist", "table": "stylists", "columns": [["name", "string", "Sophia Rossi"], ["specialty", "string", "Master Hair Colorist & Stylist"], ["phone", "string", "+1-555-0182"], ["email", "string", "sophia@saloon.com"], ["rating", "decimal", "4.9"], ["status", "string", "Available"]]}, {"name": "Appointment", "table": "appointments", "columns": [["service_id", "foreignId", "1"], ["stylist_id", "foreignId", "1"], ["client_name", "string", "Emma Watson"], ["client_phone", "string", "+1-555-0199"], ["appointment_date", "date", "2026-11-20"], ["time_slot", "string", "10:30 AM"], ["total_amount", "decimal", "65.00"], ["status", "string", "Confirmed"]]}, {"name": "Client", "table": "clients", "columns": [["name", "string", "Emma Watson"], ["phone", "string", "+1-555-0199"], ["email", "string", "emma.watson@gmail.com"], ["loyalty_points", "integer", "180"], ["notes", "text", "Prefers organic hair serum and herbal shampoo."]]}];
 
 // Role-to-Entity RBAC Access Mapping
 const ROLE_PERMITTED_ENTITIES = {
-  "admin": null
+  "admin": null,
+  "stylist": [
+    "services",
+    "appointments",
+    "clients"
+  ],
+  "client": [
+    "services",
+    "appointments"
+  ]
 };
 
 const ROLE_PROFILES = {
   "admin": {
-    "name": "Alex Rivera",
-    "title": "Director of Product & Technology",
-    "email": "director@newapp.io",
+    "name": "Isabella Laurent",
+    "title": "Salon Director & Master Stylist",
+    "email": "director@saloon.com",
     "role": "admin",
-    "roleLabel": "Executive Admin",
-    "badgeClass": "bg-purple-500/20 text-purple-300 border-purple-500/30",
-    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    "stats": [
-      {
-        "label": "Active Modules & Services",
-        "val": "16 Deployed",
-        "change": "100% Health Status",
-        "icon": "\u26a1"
-      },
-      {
-        "label": "Monthly API Throughput",
-        "val": "1.42M Calls",
-        "change": "+12.4% vs last cycle",
-        "icon": "\ud83d\ude80"
-      },
-      {
-        "label": "System Operational Uptime",
-        "val": "99.98%",
-        "change": "SLA Compliant",
-        "icon": "\ud83d\udee1\ufe0f"
-      },
-      {
-        "label": "Active Organization Users",
-        "val": "850 Active",
-        "change": "Enterprise RBAC",
-        "icon": "\ud83d\udc65"
-      }
-    ]
-  },
-  "manager": {
-    "name": "Sophia Zhang",
-    "title": "Lead Solutions Architect",
-    "email": "s.zhang@newapp.io",
-    "role": "manager",
-    "roleLabel": "Solutions Lead",
-    "badgeClass": "bg-sky-500/20 text-sky-300 border-sky-500/30",
+    "roleLabel": "Salon Manager",
+    "badgeClass": "bg-pink-500/20 text-pink-300 border-pink-500/30",
     "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
     "stats": [
       {
-        "label": "Assigned Milestones",
-        "val": "4 In Progress",
-        "change": "Sprint 14 Active",
-        "icon": "\ud83d\udccb"
+        "label": "Today's Appointments",
+        "val": "28 Booked",
+        "change": "+18% vs yesterday",
+        "icon": "\ud83d\udcc5"
       },
       {
-        "label": "Code Integration Health",
-        "val": "100% Passing",
-        "change": "CI/CD Automated",
-        "icon": "\u2705"
+        "label": "Active Stylists",
+        "val": "8 on Duty",
+        "change": "Full Capacity",
+        "icon": "\u2702\ufe0f"
       },
       {
-        "label": "Open Pull Requests",
-        "val": "3 In Review",
-        "change": "Peer Approved",
-        "icon": "\ud83d\udd00"
+        "label": "Daily Service Revenue",
+        "val": "$2,450",
+        "change": "+12.4% this week",
+        "icon": "\ud83d\udcb5"
       },
       {
-        "label": "Automated Unit Tests",
-        "val": "184 Tests",
-        "change": "Zero Flaky Tests",
-        "icon": "\ud83e\uddea"
+        "label": "Client Satisfaction",
+        "val": "4.9 / 5.0",
+        "change": "96 Reviews",
+        "icon": "\u2b50"
       }
     ]
   },
-  "member": {
-    "name": "David Miller",
-    "title": "Senior Product Specialist",
-    "email": "d.miller@newapp.io",
-    "role": "member",
-    "roleLabel": "Project Specialist",
-    "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+  "stylist": {
+    "name": "Sophia Rossi",
+    "title": "Senior Hair Stylist & Color Specialist",
+    "email": "sophia@saloon.com",
+    "role": "stylist",
+    "roleLabel": "Lead Stylist",
+    "badgeClass": "bg-purple-500/20 text-purple-300 border-purple-500/30",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
     "stats": [
       {
-        "label": "My Active Tasks",
-        "val": "5 Assigned",
-        "change": "2 Due Today",
-        "icon": "\ud83d\udccc"
+        "label": "My Appointments Today",
+        "val": "6 Clients",
+        "change": "Next at 11:00 AM",
+        "icon": "\u23f0"
       },
       {
-        "label": "Task Completion Velocity",
-        "val": "94.2%",
-        "change": "Above Sprint Target",
-        "icon": "\ud83c\udfaf"
+        "label": "Completed Services",
+        "val": "142 This Month",
+        "change": "Top Performer",
+        "icon": "\ud83d\udc87"
       },
       {
-        "label": "Recent Activity Log",
-        "val": "18 Events",
-        "change": "Audited & Timestamped",
-        "icon": "\u23f1\ufe0f"
+        "label": "Tips & Gratuity",
+        "val": "$480",
+        "change": "100% Retained",
+        "icon": "\ud83d\udcb0"
       },
       {
-        "label": "Verified Certifications",
-        "val": "Current",
-        "change": "Level 3 Access",
-        "icon": "\ud83d\udd12"
+        "label": "Client Rating",
+        "val": "5.0 \u2605",
+        "change": "34 Reviews",
+        "icon": "\u2728"
       }
     ]
   },
   "client": {
-    "name": "Marcus Vance",
-    "title": "Enterprise Client Stakeholder",
-    "email": "m.vance@newapp.io",
+    "name": "Emma Watson",
+    "title": "VIP Client \u2022 Platinum Member",
+    "email": "emma.watson@saloon.com",
     "role": "client",
-    "roleLabel": "Stakeholder / Client",
-    "badgeClass": "bg-amber-500/20 text-amber-300 border-amber-500/30",
-    "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "roleLabel": "VIP Client",
+    "badgeClass": "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
     "stats": [
       {
-        "label": "Project Deliverables Accepted",
-        "val": "12 Completed",
-        "change": "Signed Off",
-        "icon": "\ud83d\udcd1"
+        "label": "Upcoming Appointment",
+        "val": "Nov 20, 10:30 AM",
+        "change": "With Sophia",
+        "icon": "\ud83d\udcc5"
       },
       {
-        "label": "Current Sprint Progress",
-        "val": "88% Delivered",
-        "change": "Ahead of Schedule",
-        "icon": "\ud83d\udcc8"
+        "label": "Loyalty Points",
+        "val": "180 Pts",
+        "change": "Free Treatment Ready",
+        "icon": "\ud83c\udf81"
       },
       {
-        "label": "Open Support Tickets",
-        "val": "0 Pending",
-        "change": "Zero Blockers",
-        "icon": "\ud83c\udfab"
+        "label": "Past Visits",
+        "val": "12 Sessions",
+        "change": "Hair & Spa",
+        "icon": "\ud83d\udc85"
       },
       {
-        "label": "Contract Service Tier",
-        "val": "Enterprise Gold",
-        "change": "24/7 Dedicated Support",
-        "icon": "\ud83d\udc8e"
+        "label": "Favorite Service",
+        "val": "Balayage & Conditioning",
+        "change": "Saved",
+        "icon": "\ud83d\udc96"
       }
     ]
   }
@@ -402,7 +376,7 @@ export default function App() {
               ⚡
             </div>
             <div>
-              <h1 className="font-extrabold text-base text-white tracking-tight">NewApp</h1>
+              <h1 className="font-extrabold text-base text-white tracking-tight">Saloon</h1>
               <p className="text-xs text-sky-400 font-medium">Multi-Role RBAC Authentication Portal</p>
             </div>
           </div>
@@ -418,7 +392,7 @@ export default function App() {
               <div className="inline-flex w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-500 to-emerald-400 items-center justify-center text-slate-950 text-3xl font-black shadow-2xl shadow-sky-500/30">
                 ⚡
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Sign In to NewApp</h2>
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Sign In to Saloon</h2>
               <p className="text-xs text-slate-400">Select your authorized role or enter credentials to access your dashboard</p>
             </div>
 
@@ -528,7 +502,7 @@ export default function App() {
             ⚡
           </div>
           <div>
-            <h1 className="font-extrabold text-base text-white tracking-tight">NewApp</h1>
+            <h1 className="font-extrabold text-base text-white tracking-tight">Saloon</h1>
             <p className="text-xs text-sky-400 font-medium">Laravel 11 REST API • MySQL 8 • React 18</p>
           </div>
         </div>

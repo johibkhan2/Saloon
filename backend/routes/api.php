@@ -3,13 +3,15 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\ProjectController;
-use App\Http\Controllers\Api\TaskController;
+use App\Http\Controllers\Api\ServiceController;
+use App\Http\Controllers\Api\StylistController;
+use App\Http\Controllers\Api\AppointmentController;
+use App\Http\Controllers\Api\ClientController;
 use App\Http\Controllers\Api\AuthController;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes for NewApp
+| API Routes for Saloon
 |--------------------------------------------------------------------------
 */
 
@@ -19,7 +21,7 @@ Route::post('/auth/login', [AuthController::class, 'login']);
 
 // Health Check
 Route::get('/health', function () {
-    return response()->json(['status' => 'healthy', 'app' => 'NewApp', 'version' => '1.0']);
+    return response()->json(['status' => 'healthy', 'app' => 'Saloon', 'version' => '1.0']);
 });
 
 // Multi-Role RBAC Protected Routes
@@ -35,6 +37,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
 // Resource CRUD API Endpoints
 Route::prefix('v1')->group(function () {
-    Route::apiResource('projects', ProjectController::class);
-    Route::apiResource('tasks', TaskController::class);
+    Route::apiResource('services', ServiceController::class);
+    Route::apiResource('stylists', StylistController::class);
+    Route::apiResource('appointments', AppointmentController::class);
+    Route::apiResource('clients', ClientController::class);
 });

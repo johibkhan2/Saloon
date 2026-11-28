@@ -3,10 +3,10 @@ version: '3.8'
 services:
   mysql:
     image: mysql:8.0
-    container_name: newapp_mysql
+    container_name: saloon_mysql
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: newapp_db
+      MYSQL_DATABASE: saloon_db
       MYSQL_ROOT_PASSWORD: root
     ports:
       - "3306:3306"
@@ -15,7 +15,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: newapp_phpmyadmin
+    container_name: saloon_phpmyadmin
     restart: unless-stopped
     environment:
       PMA_HOST: mysql
