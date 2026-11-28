@@ -2,7 +2,6 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\AppoinmentController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ServiceController;
 use App\Http\Controllers\Api\StylistController;
@@ -38,7 +37,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
 // Resource CRUD API Endpoints
 Route::prefix('v1')->group(function () {
-    Route::apiResource('appoinments', AppoinmentController::class);
     Route::apiResource('services', ServiceController::class);
     Route::apiResource('stylists', StylistController::class);
     Route::apiResource('appointments', AppointmentController::class);
