@@ -1,0 +1,19 @@
+{
+  "checkpoint_id": "ckpt_1795843278765",
+  "project_name": "Saloon",
+  "instruction": "add time field to Appointment  entity",
+  "timestamp": 1795843278.7653253,
+  "formatted_time": "2026-11-28 10:51:18",
+  "entities": [
+    "Appointment",
+    "Client",
+    "Service",
+    "Stylist"
+  ],
+  "schema_tables": [
+    "services",
+    "stylists",
+    "appointments",
+    "clients"
+  ]
+}
