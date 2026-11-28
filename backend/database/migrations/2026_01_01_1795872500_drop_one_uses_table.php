@@ -7,7 +7,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::dropIfExists('tasks');
+        Schema::dropIfExists('one_uses');
     }
 
     public function down(): void

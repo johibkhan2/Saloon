@@ -114,7 +114,7 @@ function RBACMatrixModal({ isOpen, onClose, currentRole, onSelectRole }) {
 }
 
 import React, { useState } from 'react';
-const ENTITIES = [{"name": "Role", "table": "roles", "columns": [["name", "string", "System Administrator"], ["slug", "string", "admin"], ["description", "string", "Full universal access to all tables, staff, and system settings"], ["permissions", "string", "Full Access (*)"], ["status", "string", "Active"]]}, {"name": "User", "table": "users", "columns": [["name", "string", "System Admin"], ["email", "string", "admin@saloon.com"], ["role", "string", "admin"], ["status", "string", "Active"]]}, {"name": "OneUse", "table": "one_uses", "columns": [["oneuse_title", "string", "Standard OneUse Entry A"], ["quantity", "integer", "10"], ["assigned_person", "string", "Sarah Jenkins"], ["description", "text", "Detailed operational records and verified attributes for OneUse."], ["target_date", "date", "2026-12-01"], ["status", "string", "Active"]]}];
+const ENTITIES = [{"name": "Role", "table": "roles", "columns": [["name", "string", "System Administrator"], ["slug", "string", "admin"], ["description", "string", "Full universal access to all tables, staff, and system settings"], ["permissions", "string", "Full Access (*)"], ["status", "string", "Active"]]}, {"name": "User", "table": "users", "columns": [["name", "string", "System Admin"], ["email", "string", "admin@saloon.com"], ["role", "string", "admin"], ["status", "string", "Active"]]}];
 export default function App() {
   const [showRBACModal, setShowRBACModal] = useState(false);
   return <div>App
