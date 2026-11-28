@@ -822,6 +822,7 @@ export default function App() {
                   const placeholder = col[2] || '';
                   const isDate = colType === 'date' || /date|dob|deadline|due|schedule|expiry|birthday/i.test(colName);
                   const isDateTime = colType === 'dateTime' || colType === 'datetime' || /datetime|_at|timestamp/i.test(colName);
+                  const isTime = colType === 'time' || (/time|slot_time|hour|checkin|checkout|opening|closing/i.test(colName) && !/datetime|timestamp|_at/i.test(colName));
                   const isUserSelect = /assigned_to|assign_to|user_id|assignee/i.test(colName) || (col[3] && col[3] === 'users');
                   const isTextarea = colType === 'text' || /description|content|notes|comment|bio|summary|body|remarks|address|message/i.test(colName);
                   const isNumber = colType === 'integer' || colType === 'decimal' || (/price|amount|cost|salary|budget|total|fee|tax|rate|qty|quantity|count|age|stock/i.test(colName) && !isUserSelect);
@@ -834,6 +835,7 @@ export default function App() {
                         <span>{colName.replace(/_/g, ' ')}</span>
                         {isDate && <span className="text-[10px] text-sky-400 font-medium">📅 Date Picker</span>}
                         {isDateTime && <span className="text-[10px] text-sky-400 font-medium">🕒 Date & Time</span>}
+                        {isTime && <span className="text-[10px] text-sky-400 font-medium">🕒 Time Picker</span>}
                         {isUserSelect && <span className="text-[10px] text-emerald-400 font-medium">👥 Users List</span>}
                       </label>
                       {isTextarea ? (
@@ -854,6 +856,13 @@ export default function App() {
                       ) : isDateTime ? (
                         <input
                           type="datetime-local"
+                          value={form[colName] || ''}
+                          onChange={(e) => setForm({ ...form, [colName]: e.target.value })}
+                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-sky-500 [color-scheme:dark] cursor-pointer"
+                        />
+                      ) : isTime ? (
+                        <input
+                          type="time"
                           value={form[colName] || ''}
                           onChange={(e) => setForm({ ...form, [colName]: e.target.value })}
                           className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-sky-500 [color-scheme:dark] cursor-pointer"
@@ -1036,6 +1045,16 @@ export default function App() {
                                 <td key={col[0]} className="py-2.5 px-4">
                                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${isGood ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}`}>
                                     {String(val)}
+                                  </span>
+                                </td>
+                              );
+                            }
+                            if (col[1] === 'time' || (/time|slot_time|hour|checkin|checkout|opening|closing/i.test(col[0]) && !/datetime|timestamp|_at/i.test(col[0]))) {
+                              return (
+                                <td key={col[0]} className="py-3 px-4 truncate max-w-xs font-mono text-sky-300">
+                                  <span className="inline-flex items-center space-x-1">
+                                    <span>🕒</span>
+                                    <span>{String(val)}</span>
                                   </span>
                                 </td>
                               );
