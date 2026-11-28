@@ -114,7 +114,7 @@ function RBACMatrixModal({ isOpen, onClose, currentRole, onSelectRole }) {
 }
 
 import React, { useState } from 'react';
-const ENTITIES = [{"name": "Role", "table": "roles", "columns": [["name", "string", "System Administrator"], ["slug", "string", "admin"], ["description", "string", "Full universal access to all tables, staff, and system settings"], ["permissions", "string", "Full Access (*)"], ["status", "string", "Active"]]}, {"name": "User", "table": "users", "columns": [["name", "string", "System Admin"], ["email", "string", "admin@saloon.com"], ["role", "string", "admin"], ["status", "string", "Active"], ["phoneno", "string", "+1 (555) 019-2834"]]}];
+const ENTITIES = [{"name": "Role", "table": "roles", "columns": [["name", "string", "System Administrator"], ["slug", "string", "admin"], ["description", "string", "Full universal access to all tables, staff, and system settings"], ["permissions", "string", "Full Access (*)"], ["status", "string", "Active"]]}, {"name": "User", "table": "users", "columns": [["name", "string", "System Admin"], ["email", "string", "admin@saloon.com"], ["role", "string", "admin"], ["status", "string", "Active"]]}];
 export default function App() {
   const [showRBACModal, setShowRBACModal] = useState(false);
   return <div>App

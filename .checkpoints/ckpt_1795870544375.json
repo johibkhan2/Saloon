@@ -1,0 +1,22 @@
+{
+  "checkpoint_id": "ckpt_1795870544375",
+  "project_name": "Saloon",
+  "instruction": "remove phoneno field from users entity",
+  "timestamp": 1795870544.3754196,
+  "formatted_time": "2026-11-28 18:25:44",
+  "entities": [
+    "Appointment",
+    "Client",
+    "Role",
+    "Service",
+    "Stylist"
+  ],
+  "schema_tables": [
+    "services",
+    "stylists",
+    "appointments",
+    "clients",
+    "users",
+    "roles"
+  ]
+}
