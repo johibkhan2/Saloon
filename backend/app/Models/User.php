@@ -1,5 +1,5 @@
 <?php namespace App\Models; class User { protected $fillable = [
-        'role','email'    ]; 
+        'role','email']; 
     public function isAdmin(): bool
     {
         return strtolower($this->role ?? '') === 'admin';

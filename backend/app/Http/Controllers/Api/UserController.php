@@ -22,7 +22,7 @@ class UserController extends Controller
             'email' => 'required|email|unique:users,email',
             'role' => 'nullable|string|max:50',
             'status' => 'nullable|string'
-                    ]);
+        ]);
 
         $validated['password'] = bcrypt('password123');
         $user = User::create($validated);
@@ -41,7 +41,7 @@ class UserController extends Controller
             'email' => 'sometimes|required|email',
             'role' => 'nullable|string|max:50',
             'status' => 'nullable|string'
-                    ]);
+        ]);
 
         $user->update($validated);
         return response()->json($user);

@@ -1,6 +1,7 @@
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
 <?php use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\OneUseController;
 Route::prefix('v1')->group(function () {});
 Route::apiResource('roles', RoleController::class);
 Route::apiResource('users', UserController::class);
