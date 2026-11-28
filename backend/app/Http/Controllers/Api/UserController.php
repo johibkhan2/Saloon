@@ -22,6 +22,7 @@ class UserController extends Controller
             'email' => 'required|email|unique:users,email',
             'role' => 'nullable|string|max:50',
             'status' => 'nullable|string'
+                    'phoneno' => 'nullable|string|max:30',
         ]);
 
         $validated['password'] = bcrypt('password123');
@@ -41,6 +42,7 @@ class UserController extends Controller
             'email' => 'sometimes|required|email',
             'role' => 'nullable|string|max:50',
             'status' => 'nullable|string'
+                    'phoneno' => 'nullable|string|max:30',
         ]);
 
         $user->update($validated);

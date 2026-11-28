@@ -1,0 +1,22 @@
+{
+  "checkpoint_id": "ckpt_1795870434364",
+  "project_name": "Saloon",
+  "instruction": "create phoneno field in entity User",
+  "timestamp": 1795870434.36405,
+  "formatted_time": "2026-11-28 18:23:54",
+  "entities": [
+    "Appointment",
+    "Client",
+    "Role",
+    "Service",
+    "Stylist"
+  ],
+  "schema_tables": [
+    "services",
+    "stylists",
+    "appointments",
+    "clients",
+    "users",
+    "roles"
+  ]
+}

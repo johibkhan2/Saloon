@@ -1,26 +1,10 @@
-<?php
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-
-class Client extends Model
-{
-    use HasFactory;
-
-    protected $table = 'clients';
-
-    protected $fillable = [
-        'name', 'phone', 'email', 'loyalty_points', 'notes'
-    ];
-
-    protected $casts = [
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
-
+<?php namespace App\Models; class Client extends Model { protected $fillable = ['name']; 
+    /**
+     * One-to-Many Relationship: Client hasMany Appointment
+     */
     public function appointments()
     {
-        return $this->hasMany(Appointment::class);
+        return $this->hasMany(\App\Models\Appointment::class, 'client_id');
     }
+
 }
