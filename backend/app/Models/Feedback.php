@@ -11,5 +11,5 @@ class Feedback extends Model
 
     protected $table = 'feedbacks';
 
-    protected $fillable = ["client_name", "comment", "rating"];
+    protected $fillable = ["comment", "rating", "is_featured"];
 }
