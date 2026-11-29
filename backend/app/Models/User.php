@@ -1,28 +1,57 @@
-<?php namespace App\Models; class User { protected $fillable = [
-        'role','email']; 
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'role_id',
+        'role',
+        'status',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+    ];
+
+    public function roleRelation()
+    {
+        return $this->belongsTo(Role::class, 'role_id');
+    }
+
+    public function hasRole(string $roleSlug): bool
+    {
+        return strtolower($this->role ?? '') === strtolower($roleSlug)
+            || ($this->roleRelation && strtolower($this->roleRelation->slug) === strtolower($roleSlug));
+    }
+
     public function isAdmin(): bool
     {
-        return strtolower($this->role ?? '') === 'admin';
+        return $this->hasRole('admin');
     }
 
-    public function isOwner(): bool
+    public function isTeacher(): bool
     {
-        return strtolower($this->role ?? '') === 'owner';
+        return $this->hasRole('teacher');
     }
 
-    public function isCustomer(): bool
+    public function isStudent(): bool
     {
-        return strtolower($this->role ?? '') === 'customer';
+        return $this->hasRole('student');
     }
-
-    public function hasRole(...$roles): bool
-    {
-        $current = strtolower($this->role ?? 'customer');
-        if ($current === 'admin') return true;
-        foreach ($roles as $r) {
-            if (strtolower($r) === $current) return true;
-        }
-        return false;
-    }
-
 }

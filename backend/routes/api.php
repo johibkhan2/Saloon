@@ -1,44 +1,44 @@
-use App\Http\Controllers\Api\RoleController;
-use App\Http\Controllers\Api\UserController;
-<?php use Illuminate\Support\Facades\Route;
-Route::prefix('v1')->group(function () {});
-Route::apiResource('roles', RoleController::class);
-Route::apiResource('users', UserController::class);
+<?php
 
-// -------------------------------------------------------------------
-// Multi-Role RBAC Authorization (Admin, Owner, Customer)
-// -------------------------------------------------------------------
-use App\Http\Middleware\CheckRole;
-use App\Http\Middleware\ScopeCustomerRecords;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ServiceController;
+use App\Http\Controllers\Api\StylistController;
+use App\Http\Controllers\Api\AppointmentController;
+use App\Http\Controllers\Api\ClientController;
+use App\Http\Controllers\Api\AuthController;
 
-// RBAC Matrix Inspector Endpoint
-Route::get('/v1/rbac/matrix', function () {
-    return response()->json([
-        'status' => 'active',
-        'roles' => [
-            'admin' => [
-                'title' => 'System Administrator',
-                'access' => 'Full Universal Access (CRUD, Users, Logs, Settings)',
-                'can_delete' => true,
-                'can_manage_all' => true,
-                'scope' => 'all'
-            ],
-            'owner' => [
-                'title' => 'Business Owner',
-                'access' => 'Full Business Operations Access (Staff, Appointments, Financials)',
-                'can_delete' => true,
-                'can_manage_all' => true,
-                'scope' => 'all'
-            ],
-            'customer' => [
-                'title' => 'Registered Customer',
-                'access' => 'Self-Service Booking Access (Appointments, Bookings, Services)',
-                'can_delete' => false,
-                'can_manage_all' => false,
-                'scope' => 'own_records_only (user_id matching)'
-            ]
-        ],
-        'customer_allowed_modules' => ["appointments", "services"],
-        'row_level_security' => 'ScopeCustomerRecords middleware active'
-    ]);
+/*
+|--------------------------------------------------------------------------
+| API Routes for Saloon
+|--------------------------------------------------------------------------
+*/
+
+// Public Authentication Endpoints
+Route::post('/auth/register', [AuthController::class, 'register']);
+Route::post('/auth/login', [AuthController::class, 'login']);
+
+// Health Check
+Route::get('/health', function () {
+    return response()->json(['status' => 'healthy', 'app' => 'Saloon', 'version' => '1.0']);
+});
+
+// Multi-Role RBAC Protected Routes
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::get('/auth/user', [AuthController::class, 'me']);
+    Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+    // Admin Only Endpoints
+    Route::middleware(['role:admin'])->prefix('admin')->group(function () {
+        Route::get('/overview', function() { return response()->json(['success' => true, 'role' => 'admin']); });
+    });
+});
+
+// Resource CRUD API Endpoints
+Route::prefix('v1')->group(function () {
+    Route::apiResource('services', ServiceController::class);
+    Route::apiResource('stylists', StylistController::class);
+    Route::apiResource('appointments', AppointmentController::class);
+    Route::apiResource('clients', ClientController::class);
 });

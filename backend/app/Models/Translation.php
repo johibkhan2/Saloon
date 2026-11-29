@@ -15,4 +15,9 @@ class Translation extends Model
         'key',
         'value'
     ];
+
+    public function language()
+    {
+        return $this->belongsTo(Language::class, 'locale', 'code');
+    }
 }
